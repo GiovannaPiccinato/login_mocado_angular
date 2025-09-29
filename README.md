@@ -1,59 +1,47 @@
-# Atv2
+Login Mocado Angular (Standalone, v20)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.2.
+SPA com login mock (admin/user), guards por perfil, CRUD de consultores (localStorage), Router e página Sobre.
 
-## Development server
+Admin: admin@empresa.com / admin123 • User: user@empresa.com / user123
 
-To start a local development server, run:
+🚀 Rodando local
+npm i
+ng serve 
 
-```bash
-ng serve
-```
+🧭 Rotas
+Rota	Tela	Acesso
+/login	Login	Público
+/consultores	Lista de consultores	Admin, User
+/consultores/novo	Criar consultor	Admin
+/consultores/editar/:id	Editar consultor	Admin
+/sobre	Sobre	Logado (Admin/User)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+🧱 Estrutura (essencial)
+src/app/
+  app.ts | app.html | app.css | app.routes.ts
+  guards/
+    auth-guard.ts
+  pages/
+    login/               (login.ts|html|css)
+    consultores-lista/   (…)
+    consultores-form/    (…)
+    sobre/               (…)
+  services/
+    auth.ts
+    consultores.ts
+  shared/navbar/
+    navbar.ts | navbar.html | navbar.css
 
-## Code scaffolding
+🧪 Tecnologias
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Angular 20 · TypeScript · Angular Router · Reactive Forms · LocalStorage
 
-```bash
-ng generate component component-name
-```
+☁️ Deploy
+Vercel
+ng build --configuration production
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-```bash
-ng generate --help
-```
+Na Vercel → New Project → importar repositório.
+Configuração:
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Build Command: ng build --configuration production
